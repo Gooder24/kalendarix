@@ -21,9 +21,9 @@ concurrency:
 jobs:
   interface:
     name: Interface (types, lint, tests, browsers)
-    # Karchi's own pushes and PRs run on asus (github/asus-runner.sh in Karchi-skills.md);
+    # Karchi's own pushes and PRs run on asus through dvor-ci (github/dvor-ci in Karchi-skills.md): only asus has the webkit2gtk libraries, and the Rust build is too heavy for the small machines;
     # a pull request from a fork runs on GitHub's machines.
-    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || 'asus' }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || 'dvor-asus' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,9 +52,9 @@ jobs:
 
   shell:
     name: Shell (fmt, clippy, tests, build)
-    # Karchi's own pushes and PRs run on asus (github/asus-runner.sh in Karchi-skills.md);
+    # Karchi's own pushes and PRs run on asus through dvor-ci (github/dvor-ci in Karchi-skills.md): only asus has the webkit2gtk libraries, and the Rust build is too heavy for the small machines;
     # a pull request from a fork runs on GitHub's machines.
-    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || 'asus' }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || 'dvor-asus' }}
     steps:
       - uses: actions/checkout@v4
       - name: System libraries
